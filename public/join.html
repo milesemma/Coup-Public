@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Join Lobby</title>
+        <link rel="stylesheet", href="css/style.css">
+        <link rel="stylesheet", href="css/game.css">
+        <script src="/socket.io/socket.io.js"></script>
+        <script src="client.js"></script>
+    </head>
+    <body>
+        <div id="menu" class="menu"> 
+            <img src="images/banner.png" alt="logo" class="logo">
+            <div id="initJoin">
+                <input id="username" type="text" placeholder="Name">
+                <input id="lobbyId"  type="text" placeholder="Room Code">
+                <button class="lobby-button" onclick="joinLobby()">Join</button>
+            </div>
+            <div id="lobbyMenu" style="display:none;">
+                <p id="status" class="lobby-code"></p>
+                <table class="ptable" style="flex-grow: 1; overflow-y: auto;">
+                    <tbody id="ptable" class="ptable"></tbody>
+                </table>
+
+                <button class="lobby-button" 
+                style="
+                    background-color: darkred;
+                    position: absolute;
+                    bottom: -60px;
+                    transform: translateX(35%);
+                    display: none;
+                " id="startButton" onclick="startGame()">Start</button>
+            </div>
+        </div>
+
+        <div class="gameStart" id ="gameMenu" style="display:none">
+            <p id="coins" class="coins">Coins: 2</p>
+
+            <div class="block-panel">
+                <h1 class="headings" id="turn_indicator">Playing:</h1>
+                <p class="desc_txt" id="action_desc"></p>
+                <button class="action-button" style="
+                display:none;
+                background-color: darkred;" id="block">Block</button>
+                <button class="action-button" style="
+                display:none;
+                background-color: darkred;" id="block2">Block</button>
+                <button class="action-button" style="
+                display:none;
+                background-color: darkred;" id="challenge">Challenge</button>
+                <button class="action-button" style="
+                display:none;
+                background-color: darkred;" id="pass">Pass</button>
+            </div>
+
+            <div id="cardOptions" class="cardOptions">
+                <p class="desc_txt" style="margin-bottom: 8px;">Choose from the deck</p>
+                <img src="" class="card" id="choice1">
+                <img src="" class="card" id="choice2">
+                <img src="" class="card" id="choice3">
+                <img src="" class="card" id="choice4">
+            </div>
+
+            <div id="playerInfo" class="playerInfo" style="display:none;">
+                <p id="playerCoins" class="desc_txt" style="margin-left: 20px;"></p>
+                <p id="knownCards" class="desc_txt" style="margin-left: 20px; margin-bottom: 4px;">Known Cards:</p>
+                <img src="" class="card" id="knownCard1" style="width:120px; margin-left: 30px;">
+                <img src="" class="card" id="knownCard2" style="width:120px; margin-left: 30px;">
+            </div>
+
+            <div id="dashboard" class="dashboard">
+                <div id="playerCards" class="playerCards">
+                    <h1 class="headings">Influences</h1>
+                    <img src="" class="card" id="card1">
+                    <img src="" class="card" id="card2">
+                </div>
+                <div id="actions" class="actions">
+                    <h1 class="headings">Actions</h1>
+                    <div id="action-buttons" style="display: none">
+                        <button class="action-button" style="background-color: darkgoldenrod;" onclick="income()">Income</button>
+                        <button class="action-button" style="background-color: orange;" onclick = "aid()">Foreign Aid</button>
+                        <button class="action-button" style="background-color: gray;" onclick = "coup()">Coup</button>
+                        <button class="action-button" style="background-color:blueviolet;" onclick="duke()">Duke</button>
+                        <button class="action-button" style="background-color: black;" onclick="assassin()">Assassin</button>
+                        <button class="action-button" style="background-color:dodgerblue;" onclick="captain()">Captain</button>
+                        <button class="action-button" style="background-color:green;" onclick="ambassador()">Ambassador</button>
+                    </div>
+                </div>
+                <div id="opponents" class="opponents">
+                    <h1 class="headings" id="oppHeading">Opponents</h1>
+                    <table class="opp-table" style="flex-grow: 1; overflow-y: auto;">
+                        <tbody id="opponentTable" class="opp-table"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="victoryScreen" id="victoryScreen" style="display: none;">
+            <p id="winner" class="desc_txt" style="
+                background-color: darkred;
+                padding: 10px;"></p>
+
+            <button class="button" onclick="backToLobby()">Back To Lobby</button>
+            <button class="button" onclick="backToMenu()">Back To Menu</button>
+        </div>
+    </body>
+</html>
